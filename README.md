@@ -18,10 +18,21 @@ driving those two socket pins from AB16 and AB15 gives both end ROMs their upper
 slapstic socket itself has no AB15/AB16 (it only sees AB1–AB14), which is why they are tapped off a
 ROM. The ROM images must be the slapstic-free ones (`slapfree.py`).
 
+## Two variants
+
+| Variant | Header sits past | Files |
+|---|---|---|
+| **A** (`slaptap`) | the pin 1 / pin 28 end (the notch end) | `slaptap.kicad_pcb`, `fab/`, `slaptap_fab.zip` |
+| **B** (`slaptap_far`) | the pin 14 / pin 15 end | `slaptap_far.kicad_pcb`, `fab_far/`, `slaptap_far_fab.zip` |
+
+Same parts, same size, same wiring; pick whichever end of your chosen ROM has room. On B the two
+taps run the length of the board on the back, just inside each pin row.
+
 ## Board
 
 18.24 × 41.52 mm, 2 layers, **1.2 mm thick** (order it at 1.2, not the default 1.6). Gerbers and
-Excellon drills are in `fab/`; `python3 build.py` regenerates `slaptap.kicad_pcb`.
+Excellon drills are in `fab/` and `fab_far/`; `python3 build.py notch` or `python3 build.py far`
+regenerates the board files.
 
 ## Parts
 
@@ -32,7 +43,8 @@ Excellon drills are in `fab/`; `python3 build.py` regenerates `slaptap.kicad_pcb
 
 ## Assembly
 
-1. Fit U1 from the top with its notch at the header end, seated flat, and solder every pin from
+1. Fit U1 from the top with its notch at the end marked ROM PIN 1 (the header end on variant A,
+   the opposite end on B), seated flat, and solder every pin from
    the bottom. With the 1.2 mm board about 3.1 mm of each tail is left below it: that is what plugs
    into the main board's socket. Do not trim the tails.
 2. Fit J1 from the top and solder it; **trim its two tails flush** underneath so they cannot touch
@@ -40,8 +52,8 @@ Excellon drills are in `fab/`; `python3 build.py` regenerates `slaptap.kicad_pcb
 3. Pull the chosen ROM, plug the board into its socket (pin 1 to pin 1), and plug the ROM into U1.
 4. Pull the slapstic from 200K and run the two jumper wires as in the table.
 
-The board is 0.23 mm wider than the socket body on each side and extends 5.7 mm past the pin 1/28
-end, where the header sits; it raises that one ROM by about 5.4 mm.
+The board is 0.23 mm wider than the socket body on each side and extends 5.7 mm past one end
+of the socket, where the header sits; it raises that one ROM by about 5.4 mm.
 
 ## Status
 
